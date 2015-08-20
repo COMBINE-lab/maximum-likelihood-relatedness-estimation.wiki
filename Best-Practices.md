@@ -21,7 +21,7 @@ The model of _lcMLkin_ assumes that each site examined is independent. Therefore
 
 In addition, the SNPs that are chosen should have a relatively high minor allele frequency. SNPs were there are only one or two alternative alleles are not going to be particular informative about identity-by-descent. At least greater than 5% is recommended.
 
-A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already know, we recommend using the intersect function from [BEDtools](http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
+A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already known, we recommend using the intersect function from [BEDtools](http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
 
 ```
 bedtools intersect –a input.vcf –b SNPs.bed –header > output.vcf
