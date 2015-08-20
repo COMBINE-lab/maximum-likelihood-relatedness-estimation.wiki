@@ -7,7 +7,7 @@ Likelihoods can be provided in the vcf in three formats, with the particular for
 
 
 **Generating Genotype likelihoods:**
-There are numerous methods for generating genotype likelihoods. Probably the most popular is that implemented in GATK using either Unified Genotyper (https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_genotyper_UnifiedGenotyper.php) or Haplotype Caller (https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php). Ultimately what algorithm to use to generate likelihoods in a vcf file is the choice of the user.
+There are numerous methods for generating genotype likelihoods. Probably the most popular is that implemented in GATK using either [Unified Genotyper] (https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_genotyper_UnifiedGenotyper.php) or [Haplotype Caller] (https://www.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php). Ultimately what algorithm to use to generate likelihoods in a vcf file is the choice of the user.
 
 However, regardless of which algorithm is used, it is important that sites are not excluded from the resulting vcf (i.e. set to missing) due to low genotype quality. The only reason that we would suggest sites are set to missing is because there are 0 reads at a site that meet some mapping quality threshold (<15). _lcMLkin_ explicitly uses the information at low quality sites (of which there will be many for low coverage data), and excluding them may in particular bias against evidence for true heterozygote calls.
 
