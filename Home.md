@@ -4,4 +4,4 @@ _lcMKkin_ is a C++ program that uses allows users to infer biological relatednes
 
 The program requires a vcf file containing a set of independent SNPs with GT and GL/PL fields.
 
-How best to set up your data for running the program can be found in the [**Best Practices**] (https://github.com/COMBINE-lab/maximum-likelihood-relatedness-estimation/wiki/Usage-Instructions) section of the wiki. 
+How best to set up your data for running the program can be found in the [**Best Practices**] (https://github.com/COMBINE-lab/maximum-likelihood-relatedness-estimation/wiki/Best-Practices) section of the wiki. 
