@@ -13,7 +13,7 @@ However, regardless of which algorithm is used, it is important that sites are n
 
 We have provided software, SNPbam2vcf.py (https://github.com/COMBINE-lab/maximum-likelihood-relatedness-estimation/tree/master/src_python/SNPbam2vcf) that will produce the appropriate genotype likelihood data when given a list of bams and target SNPs. The bams do not have to be pre-filtered for the target SNPs, they simply need to be indexed.
 
-If using another program such as GATK, it is important when performing the SNP calling to change the appropriate default parameters such ‘-stand_call_conf’ and ‘-stand_emit_conf’, which have default values of a phred quality of 30.
+If using another program such as GATK, it is important when performing the SNP calling to change the appropriate default parameters such `-stand_call_conf` and `-stand_emit_conf`, which have default values of a phred quality of 30.
 
 
 **Choosing SNPs:**
@@ -23,12 +23,15 @@ In addition, the SNPs that are chosen should have a relatively high minor allele
 
 A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already know, we recommend using the intersect function from BEDtools (http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
 
+```
 bedtools intersect –a input.vcf –b SNPs.bed –header > output.vcf
+```
 
 If the user wants to identify appropriate SNPs directly from the larger VCF, then vcftools (http://vcftools.sourceforge.net/) provides this functionality. To thin SNPs so they are at least 100K apart and have a minor allele frequency of 5%, the command line would be something like this:
 
+```
 vcftools --vcf input.vcf --thin 100000 --remove-indels --maf 0.05 --recode --recode-INFO-all --out output.vcf
-
+```
 
 **Dealing with high numbers of related individuals:**
 lcMLkin requires the estimation of allele frequencies as part of its model, which by default it does by assuming all individuals considered are unrelated. When only a small proportion of the pairs individuals being considered are related to some degree, estimation of allele frequencies under this assumption should not be a major issue. However, if there are a large number of related individuals there may be a greater degree of bias introduced. When this is the case, users can provide a list of founders in a text file (one per line) using the –u flag, and only those individuals will be used to estimate allele frequencies.
