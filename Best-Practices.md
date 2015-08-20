@@ -21,19 +21,19 @@ The model of _lcMLkin_ assumes that each site examined is independent. Therefore
 
 In addition, the SNPs that are chosen should have a relatively high minor allele frequency. SNPs were there are only one or two alternative alleles are not going to be particular informative about identity-by-descent. At least greater than 5% is recommended.
 
-A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already know, we recommend using the intersect function from BEDtools (http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
+A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already know, we recommend using the intersect function from [BEDtools](http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
 
 ```
 bedtools intersect –a input.vcf –b SNPs.bed –header > output.vcf
 ```
 
-If the user wants to identify appropriate SNPs directly from the larger VCF, then vcftools (http://vcftools.sourceforge.net/) provides this functionality. To thin SNPs so they are at least 100K apart and have a minor allele frequency of 5%, the command line would be something like this:
+If the user wants to identify appropriate SNPs directly from the larger VCF, then [vcftools] (http://vcftools.sourceforge.net/) provides this functionality. To thin SNPs so they are at least 100K apart and have a minor allele frequency of 5%, the command line would be something like this:
 
 ```
 vcftools --vcf input.vcf --thin 100000 --remove-indels --maf 0.05 --recode --recode-INFO-all --out output.vcf
 ```
 
 **Dealing with high numbers of related individuals:**
-_lcMLkin_ requires the estimation of allele frequencies as part of its model, which by default it does by assuming all individuals considered are unrelated. When only a small proportion of the pairs individuals being considered are related to some degree, estimation of allele frequencies under this assumption should not be a major issue. However, if there are a large number of related individuals there may be a greater degree of bias introduced. When this is the case, users can provide a list of founders in a text file (one per line) using the –u flag, and only those individuals will be used to estimate allele frequencies.
+_lcMLkin_ requires the estimation of allele frequencies as part of its model, which by default it does by assuming all individuals considered are unrelated. When only a small proportion of the pairs individuals being considered are related to some degree, estimation of allele frequencies under this assumption should not be a major issue. However, if there are a large number of related individuals there may be a greater degree of bias introduced. When this is the case, users can provide a list of founders in a text file (one per line) using the `–u` flag, and only those individuals will be used to estimate allele frequencies.
 
 Of course, if founders are already known then this negates the purpose of the software. Our recommendation therefore is to first run _lcMLkin_ assuming all individuals are unrelated. From this, pairs of related individuals up to some threshold can be identified (for example pi_hat > 0.05), even if the exact kinship coefficient cannot yet be determined with high reliability. Given the discovery of these pairs, _lcMLkin_ can then be rerun using only one of each pair (or whatever combination of individuals provides a set of relatively unrelated individuals) to obtain more reliable estimates of kinship coefficients.
