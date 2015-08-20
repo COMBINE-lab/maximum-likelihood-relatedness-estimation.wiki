@@ -30,7 +30,7 @@ bedtools intersect –a input.vcf –b SNPs.bed –header > output.vcf
 If the user wants to identify appropriate SNPs directly from the larger VCF, then [vcftools] (http://vcftools.sourceforge.net/) provides this functionality. To thin SNPs so they are at least 100K apart and have a minor allele frequency of 5%, the command line would be something like this:
 
 ```
-vcftools --vcf input.vcf --thin 100000 --remove-indels --maf 0.05 --recode --recode-INFO-all --out output.vcf
+vcftools --vcf input.vcf --thin 100000 --remove-indels --maf 0.05 --recode --recode-INFO-all --out output
 ```
 
 **Dealing with high numbers of related individuals:**
