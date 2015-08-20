@@ -3,7 +3,7 @@ _lcMLkin_ requires as input a single vcf file containing biallelic genotypes and
 
 Genotypes are indicated by the `GT` field and should consist of only two possible alleles, the reference allele (‘0’) and an alternate allele (‘1’). We will try and expand the software to allow two alternate alleles (which would be indicated by ‘1’ and ‘2’) in the near future.
 
-Likelihoods can be provided in the vcf in three formats, with the particular format indicated by the –l flag at the command line. The three formats are raw likelihoods (`-l raw`), log10-scaled likelihoods (`-l log`)—both indicated by the `GL` field in the vcf—and Phred-scaled likelihoods (`-l phred`), indicated by the `PL` field. Only the 3 likelihoods compatible with the 2 possible SNP variants should be used, rather than likelihoods for all 10 possible genotypes (i.e. ref/ref, ref/alt, alt/alt).
+Likelihoods can be provided in the vcf in three formats, with the particular format indicated by the `–l` flag at the command line. The three formats are raw likelihoods (`-l raw`), log10-scaled likelihoods (`-l log`)—both indicated by the `GL` field in the vcf—and Phred-scaled likelihoods (`-l phred`), indicated by the `PL` field. Only the 3 likelihoods compatible with the 2 possible SNP variants should be used, rather than likelihoods for all 10 possible genotypes (i.e. ref/ref, ref/alt, alt/alt).
 
 
 **Generating Genotype likelihoods:**
