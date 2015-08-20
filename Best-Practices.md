@@ -11,7 +11,7 @@ There are numerous methods for generating genotype likelihoods. Probably the mos
 
 However, regardless of which algorithm is used, it is important that sites are not excluded from the resulting vcf (i.e. set to missing) due to low genotype quality. The only reason that we would suggest sites are set to missing is because there are 0 reads at a site that meet some mapping quality threshold (<15). _lcMLkin_ explicitly uses the information at low quality sites (of which there will be many for low coverage data), and excluding them may in particular bias against evidence for true heterozygote calls.
 
-We have provided software, [SNPbam2vcf.py](https://github.com/COMBINE-lab/maximum-likelihood-relatedness-estimation/tree/master/src_python/SNPbam2vcf) that will produce the appropriate genotype likelihood data when given a list of bams and target SNPs. The bams do not have to be pre-filtered for the target SNPs, they simply need to be indexed.
+We have provided software, [SNPbam2vcf.py](https://github.com/COMBINE-lab/maximum-likelihood-relatedness-estimation/tree/master/src_python/SNPbam2vcf) that will produce the appropriate genotype likelihood data when given a list of bams and target SNPs (in this case raw likelihoods). The bams do not have to be pre-filtered for the target SNPs, they simply need to be indexed.
 
 If using another program such as GATK, it is important when performing the SNP calling to change the appropriate default parameters such `-stand_call_conf` and `-stand_emit_conf`, which have default values of a phred quality of 30.
 
