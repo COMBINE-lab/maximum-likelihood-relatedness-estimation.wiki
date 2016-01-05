@@ -19,7 +19,7 @@ If using another program such as GATK, it is important when performing the SNP c
 **Choosing SNPs:**
 The model of _lcMLkin_ assumes that each site examined is independent. Therefore given a possible list of SNPs (for example in a vcf), these should be filtered such that all SNPs considered are a particular distance apart. What this distance should be will depend on the recombination rate of your species of interest. Minor violations of SNP independence should not greatly impact the results, and we recommend that ~10,000-100,000 SNPs are used for a human-sized genome (3Gb). 
 
-In addition, the SNPs that are chosen should have a relatively high minor allele frequency. SNPs were there are only one or two alternative alleles are not going to be particular informative about identity-by-descent. At least greater than 5% is recommended.
+In addition, the SNPs that are chosen should have a relatively high minor allele frequency. SNPs were there are only one or two alternative alleles are not going to be particular informative about identity-by-descent for a large sample. At least greater than 5% is recommended.
 
 A larger VCF containing genome-scale data can be filtered to a smaller number of SNP using existing tools. If the sites that will be examined are already known, we recommend using the intersect function from [BEDtools](http://bedtools.readthedocs.org/en/latest/content/tools/intersect.html). With a list of SNP locations given in a bed file (in zero-based co-ordinates), a command line may be something like this:
 
